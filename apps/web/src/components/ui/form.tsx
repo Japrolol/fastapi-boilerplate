@@ -120,7 +120,11 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
   const { formDescriptionId } = useFormField();
 
   return (
-    <p id={formDescriptionId} className={cn("text-muted-foreground text-sm", className)} {...props} />
+    <p
+      id={formDescriptionId}
+      className={cn("text-muted-foreground text-sm", className)}
+      {...props}
+    />
   );
 }
 
@@ -133,7 +137,11 @@ function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
   }
 
   return (
-    <p id={formMessageId} className={cn("text-sm text-red-600", className)} {...props}>
+    <p
+      id={formMessageId}
+      className={cn("text-sm text-red-600", className)}
+      {...props}
+    >
       {body}
     </p>
   );

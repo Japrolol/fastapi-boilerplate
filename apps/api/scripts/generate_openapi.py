@@ -3,7 +3,6 @@ from pathlib import Path
 
 from main import create_app
 
-
 if __name__ == "__main__":
     app = create_app()
     schema_path = Path(__file__).resolve().parents[1] / "api-schema.json"

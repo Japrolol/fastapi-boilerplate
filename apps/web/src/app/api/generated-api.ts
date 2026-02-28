@@ -35,7 +35,9 @@ export type Token = {
 export class API {
   public instance: AxiosInstance;
   public api: {
-    registerApiV1AuthRegisterPost: (data: UserRegister) => Promise<{ data: UserResponse }>;
+    registerApiV1AuthRegisterPost: (
+      data: UserRegister,
+    ) => Promise<{ data: UserResponse }>;
     loginApiV1AuthLoginPost: (data: UserLogin) => Promise<{ data: Token }>;
     logoutApiV1AuthLogoutPost: () => Promise<{ data: { message: string } }>;
     getUserMeApiV1AuthMeGet: () => Promise<{ data: UserResponse }>;
@@ -53,7 +55,8 @@ export class API {
         this.instance.post<Token>("/api/v1/auth/login", data),
       logoutApiV1AuthLogoutPost: () =>
         this.instance.post<{ message: string }>("/api/v1/auth/logout"),
-      getUserMeApiV1AuthMeGet: () => this.instance.get<UserResponse>("/api/v1/auth/me"),
+      getUserMeApiV1AuthMeGet: () =>
+        this.instance.get<UserResponse>("/api/v1/auth/me"),
     };
   }
 }

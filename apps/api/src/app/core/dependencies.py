@@ -11,6 +11,8 @@ from src.app.services.auth.auth_service import AuthService
 @inject
 def get_auth_service(
     session: AsyncSession = DBSession,
-    auth_service_factory: providers.Factory[AuthService] = Depends(Provider[Container.auth_service]),
+    auth_service_factory: providers.Factory[AuthService] = Depends(
+        Provider[Container.auth_service]
+    ),
 ) -> AuthService:
     return auth_service_factory(user_repository__db=session)

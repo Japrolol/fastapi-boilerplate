@@ -14,6 +14,8 @@
     "db:migrate": ". .venv/bin/activate && alembic -c src/db/alembic.ini upgrade head",
     "db:revision": ". .venv/bin/activate && alembic -c src/db/alembic.ini revision --autogenerate -m \"update\"",
     "generate:schema": ". .venv/bin/activate && python scripts/generate_openapi.py",
-    "arq": ". .venv/bin/activate && arq src.app.workers.worker.WorkerSettings"
+    "arq": ". .venv/bin/activate && arq src.app.workers.worker.WorkerSettings",
+    "format:check": ". .venv/bin/activate && black --check .",
+    "api": ". .venv/bin/activate && fastapi dev main.py --host 0.0.0.0 --port 8000"
   }
 }

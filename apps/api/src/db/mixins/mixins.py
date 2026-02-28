@@ -8,7 +8,9 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 
 class IdMixin:
-    id: Mapped[UUID] = mapped_column("id", PG_UUID(as_uuid=True), default=uuid.uuid4, primary_key=True)
+    id: Mapped[UUID] = mapped_column(
+        "id", PG_UUID(as_uuid=True), default=uuid.uuid4, primary_key=True
+    )
 
 
 class TimestampsMixin:

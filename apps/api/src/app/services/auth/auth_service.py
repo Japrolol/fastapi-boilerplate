@@ -14,7 +14,9 @@ class AuthService:
         self.settings = settings
 
     async def register_user(self, user_data: UserRegister) -> UserResponse:
-        exists, reason = await self.user_repository.user_exists(str(user_data.email), user_data.username)
+        exists, reason = await self.user_repository.user_exists(
+            str(user_data.email), user_data.username
+        )
 
         if exists:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=reason)
