@@ -1,0 +1,34 @@
+{$APP_DOMAIN:app.localhost} {
+  encode zstd gzip
+
+  @api path /api/* /health
+  handle @api {
+    reverse_proxy api:8000
+  }
+
+  handle {
+    reverse_proxy web:80
+  }
+}
+
+{$API_DOMAIN:api.localhost} {
+  encode zstd gzip
+  reverse_proxy api:8000
+}
+
+{$DOCS_DOMAIN:docs.localhost} {
+  encode zstd gzip
+
+  handle /openapi.json {
+    reverse_proxy api:8000
+  }
+
+  handle /redoc* {
+    reverse_proxy api:8000
+  }
+
+  handle / {
+    rewrite * /docs
+    reverse_proxy api:8000
+  }
+}

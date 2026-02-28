@@ -1,0 +1,26 @@
+{
+  "name": "fastapi-boilerplate",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev",
+    "proxy": "pnpm --filter reverse-proxy run start",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "check-types": "turbo run check-types",
+    "generate:client": "pnpm --filter api run generate:schema && pnpm --filter web run generate:client",
+    "db:migrate": "turbo run db:migrate --filter=api",
+    "arq": "turbo run arq --filter=api",
+    "docker:up": "docker compose --env-file .env up -d",
+    "docker:down": "docker compose down",
+    "docker:deploy:up": "docker compose --env-file .env -f docker-compose.yml -f docker-compose.deploy.yml up --build -d",
+    "docker:deploy:down": "docker compose -f docker-compose.yml -f docker-compose.deploy.yml down"
+  },
+  "devDependencies": {
+    "turbo": "^2.6.3",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "pnpm@9.12.1",
+  "engines": {
+    "node": ">=20"
+  }
+}

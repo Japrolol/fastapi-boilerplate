@@ -1,0 +1,19 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "venv": "python3 -m venv .venv",
+    "setup": "python3 -m venv .venv && . .venv/bin/activate && pip install -e .",
+    "pip:install": ". .venv/bin/activate && pip install -e .",
+    "dev": ". .venv/bin/activate && fastapi dev main.py --host 0.0.0.0 --port 8000",
+    "start": ". .venv/bin/activate && fastapi run main.py --host 0.0.0.0 --port 8000",
+    "lint": ". .venv/bin/activate && ruff check .",
+    "format": ". .venv/bin/activate && ruff check --fix . && black .",
+    "check-types": "echo 'Type checking not configured yet for Python'",
+    "db:migrate": ". .venv/bin/activate && alembic -c src/db/alembic.ini upgrade head",
+    "db:revision": ". .venv/bin/activate && alembic -c src/db/alembic.ini revision --autogenerate -m \"update\"",
+    "generate:schema": ". .venv/bin/activate && python scripts/generate_openapi.py",
+    "arq": ". .venv/bin/activate && arq src.app.workers.worker.WorkerSettings"
+  }
+}

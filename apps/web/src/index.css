@@ -1,0 +1,45 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: oklch(0.985 0.002 230);
+  --foreground: oklch(0.22 0.01 230);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.01 230);
+  --primary: oklch(0.44 0.09 238);
+  --primary-foreground: oklch(0.99 0 0);
+  --muted: oklch(0.95 0.004 230);
+  --muted-foreground: oklch(0.46 0.015 230);
+  --border: oklch(0.9 0.007 230);
+  --input: oklch(0.9 0.007 230);
+  --ring: oklch(0.44 0.09 238);
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "IBM Plex Sans", sans-serif;
+  }
+}

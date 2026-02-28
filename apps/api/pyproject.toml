@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fastapi-boilerplate-api"
+version = "0.1.0"
+description = "FastAPI boilerplate backend"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi[standard]>=0.116.1",
+  "sqlalchemy>=2.0.43",
+  "asyncpg>=0.30.0",
+  "alembic>=1.16.5",
+  "dependency-injector>=4.48.1",
+  "pydantic-settings>=2.10.1",
+  "python-jose[cryptography]>=3.5.0",
+  "passlib[bcrypt]>=1.7.4",
+  "bcrypt<5",
+  "redis[hiredis]>=5.0.8,<6",
+  "arq>=0.26.3",
+  "python-socketio>=5.14.3",
+  "psycopg[binary]>=3.2.9",
+  "email-validator>=2.2.0",
+  "pytest>=8.3.3",
+  "pytest-asyncio>=0.24.0"
+]
+
+[dependency-groups]
+dev = [
+  "black>=25.1.0",
+  "ruff>=0.12.10",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008", "E501"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]

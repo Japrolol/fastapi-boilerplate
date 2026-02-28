@@ -1,0 +1,27 @@
+node_modules
+.pnpm-store
+.turbo
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Build
+apps/web/dist/
+apps/web/.vite/
+apps/api/.venv/
+apps/api/dist/
+
+# IDE
+.idea/
+.vscode/
+.DS_Store

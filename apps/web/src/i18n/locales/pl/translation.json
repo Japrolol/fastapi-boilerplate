@@ -1,0 +1,18 @@
+{
+  "common": {
+    "loading": "Ladowanie...",
+    "error": "Wystapil blad",
+    "save": "Zapisz",
+    "cancel": "Anuluj"
+  },
+  "auth": {
+    "login": "Logowanie",
+    "register": "Rejestracja",
+    "email": "Email",
+    "password": "Haslo",
+    "fullName": "Imie i nazwisko",
+    "username": "Nazwa uzytkownika",
+    "logout": "Wyloguj",
+    "currentUser": "Aktualny uzytkownik"
+  }
+}

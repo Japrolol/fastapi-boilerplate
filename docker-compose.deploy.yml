@@ -1,0 +1,91 @@
+services:
+  api-migrate:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    restart: "no"
+    command: ["alembic", "-c", "src/db/alembic.ini", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-fastapi_boilerplate}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app_net
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      APP_NAME: FastAPI Boilerplate API
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-fastapi_boilerplate}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis}@redis:6379/0
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-replace-with-long-random-secret}
+      AUTH_COOKIE_SECURE: "true"
+      CORS_ALLOW_ORIGINS: '["http://app.localhost","https://app.localhost"]'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      api-migrate:
+        condition: service_completed_successfully
+    networks:
+      - app_net
+
+  worker:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: ["arq", "src.app.workers.worker.WorkerSettings"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-fastapi_boilerplate}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis}@redis:6379/0
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-replace-with-long-random-secret}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api-migrate:
+        condition: service_completed_successfully
+    networks:
+      - app_net
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
+    networks:
+      - app_net
+
+  reverse-proxy:
+    build:
+      context: ./apps/reverse-proxy
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-app.localhost}
+      API_DOMAIN: ${API_DOMAIN:-api.localhost}
+      DOCS_DOMAIN: ${DOCS_DOMAIN:-docs.localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      web:
+        condition: service_started
+      api:
+        condition: service_started
+    networks:
+      - app_net
